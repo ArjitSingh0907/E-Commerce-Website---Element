@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart Bag - ELEMENT </title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Ambient Background Lighting Engine -->
+    <div class="ambient-glow blob-primary"></div>
+    <div class="ambient-glow blob-secondary"></div>
+
+    <!-- Navigation Header -->
+    <nav class="glass-card navbar">
+        <a href="index.html" class="nav-brand">ELEMENT<span></span></a>
+        <ul class="nav-menu">
+            <li><a href="laptops.html">Laptops</a></li>
+            <li><a href="mobiles.html">Mobiles</a></li>
+            <li><a href="gaming.html">Gaming Gear</a></li>
+            <li><a href="healthcare.html">Healthcare</a></li>
+        </ul>
+        <a href="cart.html" class="nav-cart-btn" style="background: var(--apple-blue);">Cart (<span id="global-cart-badge">0</span>)</a>
+    </nav>
+
+    <!-- Page Title Header -->
+    <header class="hero-container" style="padding: 40px 40px 10px 40px;">
+        <h1 class="hero-title" style="font-size: 2.5rem;">Review Your Bag</h1>
+    </header>
+
+    <!-- Master Cart Calculation Matrix Grid Layout -->
+    <main class="cart-layout-container">
+        <!-- Left Side Panel: Items List Wrapper -->
+        <section class="glass-card" style="padding: 30px;" id="cart-items-wrapper">
+            <!-- Populated dynamically via JS -->
+        </section>
+
+        <!-- Right Side Panel: E-Commerce Automated Bill Ledger -->
+        <section class="glass-card cart-summary-box">
+            <h3 style="margin-bottom: 20px; font-size: 1.3rem;">Order Summary</h3>
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">Cart Subtotal</span>
+                <span id="invoice-subtotal">₹0</span>
+            </div>
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">Integrated GST (18%)</span>
+                <span id="invoice-tax">₹0</span>
+            </div>
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">Secure Platform Handling</span>
+                <span id="invoice-fees">₹0</span>
+            </div>
+            <div class="summary-line">
+                <span style="color: var(--text-muted);">Delivery Logistics</span>
+                <span style="color: #4cd964; font-weight: 600;">FREE</span>
+            </div>
+            <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.1); margin: 20px 0;">
+            <div class="summary-line total-row" style="margin-bottom: 30px;">
+                <span>Grand Total</span>
+                <span id="invoice-grand-total" style="color: var(--text-main);">₹0</span>
+            </div>
+            <button class="action-btn" onclick="triggerCheckout()">Place Your Order</button>
+        </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <p>© 2026 ELEMENT Retail Labs. Engineered with fluid aesthetics.</p>
+        <p>Designed and Developed by <span>Arjit Singh</span></p>
+    </footer>
+
+    <!-- Reactive Invoice Engine Scripts -->
+    <script>
+        function loadInvoiceEngine() {
+            const wrapper = document.getElementById('cart-items-wrapper');
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            
+            const grandTotalQty = activeCart.reduce((acc, current) => acc + current.qty, 0);
+            document.getElementById('global-cart-badge').innerText = grandTotalQty;
+
+            if (activeCart.length === 0) {
+                wrapper.innerHTML = `<div class="empty-msg"><h3>Your shopping cart bag is currently empty.</h3><p style="margin-top:10px;">Head over to our categories to add premium gear.</p></div>`;
+                updateBillLedger(0);
+                return;
+            }
+
+            wrapper.innerHTML = `<h2 style="margin-bottom:10px; font-size:1.5rem;">Selected Ecosystem Assets</h2>`;
+            
+            activeCart.forEach(item => {
+                wrapper.innerHTML += `
+                    <div class="cart-item-row">
+                        <div class="cart-item-img-container">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 1.1rem; margin-bottom: 5px;">${item.name}</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Item Code: ${item.id}</p>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 0.9rem; color: var(--text-muted);">Quantity:</span>
+                                <select class="glass-dropdown" onchange="alterQuantity('${item.id}', this.value)">
+                                    ${[1,2,3,4,5].map(v => `<option value="${v}" ${item.qty == v ? 'selected' : ''}>${v}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div style="text-align: right; display: flex; flex-direction: column; gap: 15px;">
+                            <span style="font-size: 1.25rem; font-weight: 700;">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+                            <button class="remove-item-btn" onclick="eraseCartAsset('${item.id}')">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const itemSubtotalSum = activeCart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            updateBillLedger(itemSubtotalSum);
+        }
+
+        function updateBillLedger(subtotal) {
+            const tax = Math.round(subtotal * 0.18);
+            const platformFees = subtotal > 0 ? 99 : 0;
+            const absoluteTotal = subtotal + tax + platformFees;
+
+            document.getElementById('invoice-subtotal').innerText = `₹${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('invoice-tax').innerText = `₹${tax.toLocaleString('en-IN')}`;
+            document.getElementById('invoice-fees').innerText = `₹${platformFees.toLocaleString('en-IN')}`;
+            document.getElementById('invoice-grand-total').innerText = `₹${absoluteTotal.toLocaleString('en-IN')}`;
+        }
+
+        function alterQuantity(id, newQty) {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            const idx = activeCart.findIndex(x => x.id === id);
+            if (idx > -1) {
+                activeCart[idx].qty = parseInt(newQty);
+                localStorage.setItem('nexus_cart', JSON.stringify(activeCart));
+                loadInvoiceEngine();
+            }
+        }
+
+        function eraseCartAsset(id) {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            activeCart = activeCart.filter(x => x.id !== id);
+            localStorage.setItem('nexus_cart', JSON.stringify(activeCart));
+            loadInvoiceEngine();
+        }
+
+        /* --- Updated Pure Transition Engine --- */
+        function triggerCheckout() {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            if(activeCart.length === 0) {
+                alert('Your bag is empty! Add products before checking out.');
+                return;
+            }
+            
+            // Clear checkout array safely
+            localStorage.removeItem('nexus_cart'); 
+            
+            // Instantly transition to your sleek new confirmation platform
+            window.location.href = "success.html";
+        }
+
+        window.onload = loadInvoiceEngine;
+    </script>
+</body>
+</html>

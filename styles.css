@@ -1,0 +1,369 @@
+/* --- Global Reset & Premium Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --bg-dark: #060913;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-hover: rgba(255, 255, 255, 0.18);
+    --apple-blue: #0071e3;
+    --neon-purple: #861bf8;
+    --text-main: #f5f5f7;
+    --text-muted: #86868b;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Core Ambient Liquid Glass Animations --- */
+.ambient-glow {
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -2;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: fluidDrift 22s infinite alternate ease-in-out;
+}
+
+.blob-primary {
+    background: linear-gradient(135deg, var(--apple-blue), var(--neon-purple));
+    top: -20%;
+    left: -15%;
+}
+
+.blob-secondary {
+    background: linear-gradient(135deg, #ff2a54, #ff6a00);
+    bottom: -20%;
+    right: -15%;
+    animation-delay: -7s;
+}
+
+@keyframes fluidDrift {
+    0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+    50% { transform: translate(100px, 60px) scale(1.15) rotate(90deg); }
+    100% { transform: translate(-50px, 110px) scale(0.9) rotate(180deg); }
+}
+
+/* --- Shared Pure Liquid Glass Utility Class --- */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                border 0.4s ease, 
+                box-shadow 0.4s ease,
+                background 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 16px 45px 0 rgba(0, 113, 227, 0.15);
+}
+
+/* --- Universal Header Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 16px 40px;
+    border-radius: 100px;
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.nav-brand span {
+    background: linear-gradient(90deg, #0071e3, #ff2a54);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-menu a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--text-main);
+}
+
+.nav-cart-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    padding: 10px 24px;
+    border-radius: 50px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.nav-cart-btn:hover {
+    background: var(--apple-blue);
+    border-color: var(--apple-blue);
+    box-shadow: 0 0 15px rgba(0, 113, 227, 0.4);
+}
+
+/* --- Animated Apple Hero Section --- */
+.hero-container {
+    max-width: 1300px;
+    margin: 40px auto 60px auto;
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    
+    /* Premium text refraction styling */
+    background: linear-gradient(
+        to right, 
+        #ffffff 20%, 
+        #a1a1a6 40%, 
+        #ffffff 60%, 
+        #a1a1a6 80%, 
+        #ffffff 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Animation settings */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+               textShimmer 8s linear infinite;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    line-height: 1.5;
+    
+    opacity: 0;
+    transform: translateY(30px);
+    animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+}
+
+/* Keyframe for the liquid shimmer sweep */
+@keyframes textShimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* --- Fix for Hidden Text Visibility --- */
+@keyframes heroFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive Product Grid Matrices --- */
+.section-title {
+    max-width: 1300px;
+    margin: 0 auto 30px auto;
+    padding: 0 20px;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.products-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto 80px auto;
+    padding: 0 20px;
+}
+
+.product-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.img-frame {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.img-frame img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .img-frame img {
+    transform: scale(1.08);
+}
+
+.item-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--apple-blue);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.item-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.tag-now { font-size: 1.3rem; font-weight: 700; }
+.tag-was { font-size: 0.95rem; color: var(--text-muted); text-decoration: line-through; }
+.tag-cut { color: #4cd964; font-weight: 600; font-size: 0.85rem; }
+
+/* --- Action Glass Buttons --- */
+.action-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--apple-blue), #005bb5);
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 113, 227, 0.25);
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 113, 227, 0.45);
+}
+
+/* --- Shared Global Footer --- */
+footer {
+    margin-top: 100px;
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(3, 5, 10, 0.6);
+}
+
+footer p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+footer span { color: var(--text-main); font-weight: 600; }
+
+/* --- Cart Page Architecture Layout Rules --- */
+.cart-layout-container {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cart-item-img-container {
+    width: 115px !important;  /* Approximately 3cm wide */
+    height: 115px !important; /* Approximately 3cm high */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0; /* Prevents the image frame from squeezing on small devices */
+}
+
+.cart-item-img-container img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cart-summary-box { padding: 35px; height: fit-content; }
+.summary-line { display: flex; justify-content: space-between; margin-bottom: 15px; }
+
+/* --- Cart Micro-Utilities --- */
+.empty-msg { text-align: center; padding: 40px; color: var(--text-muted); }
+.remove-item-btn { background: none; border: none; color: #ff2a54; cursor: pointer; margin-left: auto; font-weight: 600; }
+
+@media (max-width: 968px) {
+    .cart-layout-container { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.8rem; }
+}

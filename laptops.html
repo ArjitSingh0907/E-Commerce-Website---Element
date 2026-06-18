@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Laptops - ELEMENT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-glow blob-primary"></div>
+    <div class="ambient-glow blob-secondary"></div>
+
+    <nav class="glass-card navbar">
+        <a href="index.html" class="nav-brand">ELEMENT<span></span></a>
+        <ul class="nav-menu">
+            <li><a href="laptops.html" class="active">Laptops</a></li>
+            <li><a href="mobiles.html">Mobiles</a></li>
+            <li><a href="gaming.html">Gaming Gear</a></li>
+            <li><a href="healthcare.html">Healthcare</a></li>
+        </ul>
+        <a href="cart.html" class="nav-cart-btn">Cart (<span id="global-cart-badge">0</span>)</a>
+    </nav>
+
+    <header class="hero-container" style="padding: 60px 40px 20px 40px;">
+        <h1 class="hero-title" style="font-size: 3rem;">Computational Powerhouses</h1>
+        <p class="hero-subtitle">Pro-grade workflows driven by ultra-dense silicon chips.</p>
+    </header>
+
+    <main>
+        <div class="products-grid-layout" id="laptops-box"></div>
+    </main>
+
+    <footer>
+        <p>© 2026 ELEMENT Retail Labs. Engineered with fluid aesthetics.</p>
+        <p>Designed and Developed by <span>Arjit Singh</span></p>
+    </footer>
+
+    <script>
+        const laptopCatalog = [
+            { id: "L1", name: "MacBook Pro M3 Max (14\")", price: 319900, was: 349900, cat: "Laptops", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" },
+            { id: "L2", name: "ASUS ROG Zephyrus G16 (2024)", price: 189990, was: 219990, cat: "Laptops", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80" },
+            { id: "L3", name: "Dell XPS 14 OLED", price: 205990, was: 229990, cat: "Laptops", img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=500&q=80" },
+            { id: "L4", name: "Lenovo Legion Pro 7i Gen 9", price: 229990, was: 259990, cat: "Laptops", img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=500&q=80" },
+            { id: "L6", name: "Razer Blade 16 (RTX 4080)", price: 319990, was: 349990, cat: "Laptops", img: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=500&q=80" },
+            { id: "L9", name: "MacBook Pro M3 Pro (16\")", price: 249900, was: 289900, cat: "Laptops", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" },
+            { id: "L11", name: "ASUS Zenbook DUO OLED", price: 199990, was: 219990, cat: "Laptops", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80" },
+            { id: "L12", name: "Lenovo ThinkPad X1 Carbon", price: 179990, was: 199990, cat: "Laptops", img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        function renderLaptops() {
+            const displayBox = document.getElementById('laptops-box');
+            displayBox.innerHTML = "";
+            laptopCatalog.forEach(item => {
+                const markDown = Math.round(((item.was - item.price) / item.was) * 100);
+                displayBox.innerHTML += `
+                    <article class="glass-card product-card">
+                        <div class="item-category">${item.cat}</div>
+                        <div class="img-frame"><img src="${item.img}" alt="${item.name}"></div>
+                        <h3 class="item-name">${item.name}</h3>
+                        <div class="price-row">
+                            <span class="tag-now">₹${item.price.toLocaleString('en-IN')}</span>
+                            <span class="tag-was">₹${item.was.toLocaleString('en-IN')}</span>
+                            <span class="tag-cut">${markDown}% OFF</span>
+                        </div>
+                        <button class="action-btn" onclick="pushToSharedCart('${item.id}', '${item.name}', ${item.price}, '${item.img}')">Add to Cart</button>
+                    </article>`;
+            });
+        }
+
+        function pushToSharedCart(id, name, price, img) {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            const existingIdx = activeCart.findIndex(x => x.id === id);
+            if (existingIdx > -1) { activeCart[existingIdx].qty += 1; }
+            else { activeCart.push({ id, name, price, img, qty: 1 }); }
+            localStorage.setItem('nexus_cart', JSON.stringify(activeCart));
+            syncBadgeCount();
+            alert(`${name} added to cart!`);
+        }
+
+        function syncBadgeCount() {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            document.getElementById('global-cart-badge').innerText = activeCart.reduce((acc, c) => acc + c.qty, 0);
+        }
+
+        window.onload = () => { renderLaptops(); syncBadgeCount(); };
+    </script>
+</body>
+</html>

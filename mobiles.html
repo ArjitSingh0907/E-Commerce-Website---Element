@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Mobiles - ELEMENT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-glow blob-primary"></div>
+    <div class="ambient-glow blob-secondary"></div>
+
+    <nav class="glass-card navbar">
+        <a href="index.html" class="nav-brand">ELEMENT<span></span></a>
+        <ul class="nav-menu">
+            <li><a href="laptops.html">Laptops</a></li>
+            <li><a href="mobiles.html" class="active">Mobiles</a></li>
+            <li><a href="gaming.html">Gaming Gear</a></li>
+            <li><a href="healthcare.html">Healthcare</a></li>
+        </ul>
+        <a href="cart.html" class="nav-cart-btn">Cart (<span id="global-cart-badge">0</span>)</a>
+    </nav>
+
+    <header class="hero-container" style="padding: 60px 40px 20px 40px;">
+        <h1 class="hero-title" style="font-size: 3rem;">Next-Gen Mobile Systems</h1>
+        <p class="hero-subtitle">Pocketable supercomputers running high-fidelity optic arrays.</p>
+    </header>
+
+    <main>
+        <div class="products-grid-layout" id="mobiles-box"></div>
+    </main>
+
+    <footer>
+        <p>© 2026 ELEMENT Retail Labs. Engineered with fluid aesthetics.</p>
+        <p>Designed and Developed by <span>Arjit Singh</span></p>
+    </footer>
+
+    <script>
+        const mobileCatalog = [
+            { id: "M1", name: "Samsung Galaxy S26 Ultra", price: 139999, was: 159999, cat: "Mobiles", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=80" },
+            { id: "M2", name: "iPhone 17 Pro Max (256GB)", price: 149900, was: 169900, cat: "Mobiles", img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=500&q=80" },
+            { id: "M5", name: "Xiaomi 15 Ultra (16GB/512GB)", price: 109999, was: 119999, cat: "Mobiles", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80" },
+            { id: "M7", name: "ASUS ROG Phone 9 Pro", price: 99999, was: 109999, cat: "Mobiles", img: "https://images.unsplash.com/photo-1546054454-aa26e2b734c7?auto=format&fit=crop&w=500&q=80" },
+            { id: "M11", name: "iPhone 17 Pro (256GB)", price: 134900, was: 154900, cat: "Mobiles", img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=500&q=80" },
+            { id: "M12", name: "Google Pixel 10 Pro XL", price: 124999, was: 139999, cat: "Mobiles", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        function renderMobiles() {
+            const displayBox = document.getElementById('mobiles-box');
+            displayBox.innerHTML = "";
+            mobileCatalog.forEach(item => {
+                const markDown = Math.round(((item.was - item.price) / item.was) * 100);
+                displayBox.innerHTML += `
+                    <article class="glass-card product-card">
+                        <div class="item-category">${item.cat}</div>
+                        <div class="img-frame"><img src="${item.img}" alt="${item.name}"></div>
+                        <h3 class="item-name">${item.name}</h3>
+                        <div class="price-row">
+                            <span class="tag-now">₹${item.price.toLocaleString('en-IN')}</span>
+                            <span class="tag-was">₹${item.was.toLocaleString('en-IN')}</span>
+                            <span class="tag-cut">${markDown}% OFF</span>
+                        </div>
+                        <button class="action-btn" onclick="pushToSharedCart('${item.id}', '${item.name}', ${item.price}, '${item.img}')">Add to Cart</button>
+                    </article>`;
+            });
+        }
+
+        function pushToSharedCart(id, name, price, img) {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            const existingIdx = activeCart.findIndex(x => x.id === id);
+            if (existingIdx > -1) { activeCart[existingIdx].qty += 1; }
+            else { activeCart.push({ id, name, price, img, qty: 1 }); }
+            localStorage.setItem('nexus_cart', JSON.stringify(activeCart));
+            syncBadgeCount();
+            alert(`${name} added to cart!`);
+        }
+
+        function syncBadgeCount() {
+            let activeCart = JSON.parse(localStorage.getItem('nexus_cart')) || [];
+            document.getElementById('global-cart-badge').innerText = activeCart.reduce((acc, c) => acc + c.qty, 0);
+        }
+
+        window.onload = () => { renderMobiles(); syncBadgeCount(); };
+    </script>
+</body>
+</html>
