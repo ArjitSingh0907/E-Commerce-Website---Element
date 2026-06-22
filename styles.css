@@ -1,4 +1,3 @@
-/* --- Global Reset & Premium Variables --- */
 * {
     margin: 0;
     padding: 0;
@@ -24,7 +23,6 @@ body {
     overflow-x: hidden;
 }
 
-/* --- Core Ambient Liquid Glass Animations --- */
 .ambient-glow {
     position: fixed;
     width: 700px;
@@ -56,7 +54,6 @@ body {
     100% { transform: translate(-50px, 110px) scale(0.9) rotate(180deg); }
 }
 
-/* --- Shared Pure Liquid Glass Utility Class --- */
 .glass-card {
     background: var(--glass-bg);
     backdrop-filter: blur(25px) saturate(200%);
@@ -76,8 +73,6 @@ body {
     background: rgba(255, 255, 255, 0.06);
     box-shadow: 0 16px 45px 0 rgba(0, 113, 227, 0.15);
 }
-
-/* --- Universal Header Navbar --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -141,7 +136,6 @@ body {
     box-shadow: 0 0 15px rgba(0, 113, 227, 0.4);
 }
 
-/* --- Animated Apple Hero Section --- */
 .hero-container {
     max-width: 1300px;
     margin: 40px auto 60px auto;
@@ -158,7 +152,6 @@ body {
     line-height: 1.1;
     margin-bottom: 24px;
     
-    /* Premium text refraction styling */
     background: linear-gradient(
         to right, 
         #ffffff 20%, 
@@ -171,7 +164,6 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     
-    /* Animation settings */
     opacity: 0;
     transform: translateY(30px);
     animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
@@ -192,13 +184,11 @@ body {
     animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
 }
 
-/* Keyframe for the liquid shimmer sweep */
 @keyframes textShimmer {
     0% { background-position: 0% center; }
     100% { background-position: 200% center; }
 }
 
-/* --- Fix for Hidden Text Visibility --- */
 @keyframes heroFadeIn {
     0% {
         opacity: 0;
@@ -210,7 +200,6 @@ body {
     }
 }
 
-/* --- Responsive Product Grid Matrices --- */
 .section-title {
     max-width: 1300px;
     margin: 0 auto 30px auto;
@@ -287,7 +276,6 @@ body {
 .tag-was { font-size: 0.95rem; color: var(--text-muted); text-decoration: line-through; }
 .tag-cut { color: #4cd964; font-weight: 600; font-size: 0.85rem; }
 
-/* --- Action Glass Buttons --- */
 .action-btn {
     width: 100%;
     padding: 14px;
@@ -307,7 +295,6 @@ body {
     box-shadow: 0 6px 20px rgba(0, 113, 227, 0.45);
 }
 
-/* --- Shared Global Footer --- */
 footer {
     margin-top: 100px;
     padding: 50px 20px;
@@ -319,7 +306,6 @@ footer {
 footer p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
 footer span { color: var(--text-main); font-weight: 600; }
 
-/* --- Cart Page Architecture Layout Rules --- */
 .cart-layout-container {
     display: grid;
     grid-template-columns: 1.4fr 0.6fr;
@@ -330,8 +316,8 @@ footer span { color: var(--text-main); font-weight: 600; }
 }
 
 .cart-item-img-container {
-    width: 115px !important;  /* Approximately 3cm wide */
-    height: 115px !important; /* Approximately 3cm high */
+    width: 115px !important; 
+    height: 115px !important;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -339,7 +325,7 @@ footer span { color: var(--text-main); font-weight: 600; }
     border: 1px solid var(--glass-border);
     border-radius: 16px;
     overflow: hidden;
-    flex-shrink: 0; /* Prevents the image frame from squeezing on small devices */
+    flex-shrink: 0;
 }
 
 .cart-item-img-container img {
@@ -359,7 +345,6 @@ footer span { color: var(--text-main); font-weight: 600; }
 .cart-summary-box { padding: 35px; height: fit-content; }
 .summary-line { display: flex; justify-content: space-between; margin-bottom: 15px; }
 
-/* --- Cart Micro-Utilities --- */
 .empty-msg { text-align: center; padding: 40px; color: var(--text-muted); }
 .remove-item-btn { background: none; border: none; color: #ff2a54; cursor: pointer; margin-left: auto; font-weight: 600; }
 
